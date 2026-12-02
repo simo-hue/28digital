@@ -17,14 +17,6 @@
 
 A Porsche 911 GT3 RS follows the map between chapters. Each stop pairs a full-screen photograph with a gallery you can explore at your own pace. The last two slides bring the route back into view and open the floor for questions.
 
-## How to view or present it
-
-Use the arrow keys to move between slides, **F** to toggle fullscreen, or **End** to jump to questions. To present offline, download the HTML file and open it in a browser. The photographs, route animation, and contact QR code are embedded in the file. [Presentation source](ambassador-journey.html)
-
 ## Contact Simone Mattioli
 
 Have a question about studying in Budapest, volunteering, or the student ambassador experience? Scan the QR code on the final slide or [open Simone’s contact links](https://simo-hue.github.io/connect/).
-
-## How GitHub Pages publishing works
-
-GitHub Actions copies `ambassador-journey.html` to `index.html` for deployment. Changes to the presentation or its publishing workflow on `main` trigger a new deployment. You can also run the workflow manually. [GitHub Pages workflow](.github/workflows/pages.yml)
