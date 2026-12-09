@@ -498,7 +498,7 @@ function go(n,instant=false){
  if(n<0||n>=stops.length)return;
  const samePlace=stops[n].x===stops[index].x&&stops[n].y===stops[index].y;
  cancelAnimationFrame(motion);index=n;const dest=camera(n),start=view||dest;
- byId('prev').disabled=n===0;byId('next').disabled=n===lastStop;byId('next').textContent=n===0?'Begin →':n===lastStop?'End':'Next →';
+ byId('prev').disabled=n===0;byId('next').textContent=n===0?'Begin →':n===lastStop?'Back to start →':'Next →';
  byId('counter').textContent=String(n+1).padStart(2,'0')+' / '+String(stops.length).padStart(2,'0');byId('fill').style.width=((n+1)/stops.length*100)+'%';
  if(instant||samePlace||matchMedia('(prefers-reduced-motion: reduce)').matches){setView(dest);display(n);resting(n);return}
  byId('connect').hidden=true;
@@ -522,7 +522,7 @@ async function fullscreen(){try{if(document.fullscreenElement)await document.exi
 byId('full').hidden=!document.fullscreenEnabled;byId('full').onclick=fullscreen;
 function forward(){
  if(stops[index].reveal&&!shown){shown=true;stage.classList.remove('pending');return}
- shown=false;go(index+1)
+ shown=false;go((index+1)%stops.length)
 }
 function back(){
  if(stops[index].reveal&&shown){shown=false;stage.classList.add('pending');return}
