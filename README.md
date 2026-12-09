@@ -2,7 +2,9 @@
 
 *An Ambassador’s Journey* is a 15-slide, interactive photo presentation by Simone Mattioli, a 28digital Master School student ambassador. It follows his path from growing up in Trentino and studying computer science in Verona to volunteering in Brazil, sharing his experiences on YouTube, and joining the Master School community in Budapest.
 
-[Open the presentation on GitHub Pages](https://simo-hue.github.io/28tdgl/)
+[Open the presentation on GitHub Pages](https://simo-hue.github.io/28digital/)
+
+The presentation and its photos are published together from this repository. The image folders under `images/` mirror the chapters shown in the presentation.
 
 ## What does the presentation cover?
 
