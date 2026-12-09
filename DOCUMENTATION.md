@@ -1,0 +1,3 @@
+- [2026-12-09 15:46 CET] Fix GitHub Pages image loading
+  - *Details* — The Pages workflow now publishes the existing `images/` directory alongside the presentation. Three photo references now match the uppercase `.JPG` extensions of their files.
+  - *Tech Notes* — The workflow includes `images/` in its sparse checkout and redeploys when images change. Presentation URLs remain relative to the published page, so they resolve under the GitHub Pages project path.

@@ -6,6 +6,7 @@ on:
     paths:
       - index.html
       - ambassador-journey.html
+      - 'images/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -22,13 +23,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: ambassador-journey.html
+          sparse-checkout: |
+            /ambassador-journey.html
+            /images/
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - name: Prepare site
         run: |
           mkdir -p site
           cp ambassador-journey.html site/index.html
+          cp -R images site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
