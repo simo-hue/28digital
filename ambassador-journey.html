@@ -498,7 +498,7 @@ function go(n,instant=false){
  if(n<0||n>=stops.length)return;
  const samePlace=stops[n].x===stops[index].x&&stops[n].y===stops[index].y;
  cancelAnimationFrame(motion);index=n;const dest=camera(n),start=view||dest;
- byId('prev').disabled=n===0;byId('next').textContent=n===0?'Begin →':n===lastStop?'Back to start →':'Next →';
+ byId('prev').disabled=false;byId('prev').textContent=n===0?'← Last slide':'←';byId('next').textContent=n===0?'Begin →':n===lastStop?'Back to start →':'Next →';
  byId('counter').textContent=String(n+1).padStart(2,'0')+' / '+String(stops.length).padStart(2,'0');byId('fill').style.width=((n+1)/stops.length*100)+'%';
  if(instant||samePlace||matchMedia('(prefers-reduced-motion: reduce)').matches){setView(dest);display(n);resting(n);return}
  byId('connect').hidden=true;
@@ -526,7 +526,7 @@ function forward(){
 }
 function back(){
  if(stops[index].reveal&&shown){shown=false;stage.classList.add('pending');return}
- shown=true;go(index-1)
+ shown=true;go((index-1+stops.length)%stops.length)
 }
 byId('next').onclick=forward;byId('prev').onclick=back;
 document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
