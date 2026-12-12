@@ -1,11 +1,3 @@
-- [2026-12-09 15:46 CET] Fix GitHub Pages image loading
-  - *Details* — The Pages workflow now publishes the existing `images/` directory alongside the presentation. Three photo references now match the uppercase `.JPG` extensions of their files.
-  - *Tech Notes* — The workflow includes `images/` in its sparse checkout and redeploys when images change. Presentation URLs remain relative to the published page, so they resolve under the GitHub Pages project path.
-
-- [2026-12-09 16:00 CET] Loop presentation navigation
-  - *Details* — Advancing past “Questions?” returns to the opening slide. The final slide offers a “Back to start” button.
-  - *Tech Notes* — The button and forward keyboard shortcuts share the same slide wrapping logic. The existing render path resets the counter and progress bar.
-
-- [2026-12-09 16:00 CET] Loop presentation navigation in both directions
-  - *Details* — Going back from the opening slide now wraps to “Questions?”. The previous button remains available on the opening slide and identifies the last slide.
-  - *Tech Notes* — The previous button and backward keyboard shortcuts share the wrapping logic.
+- [2026-12-12 15:04 CET]: Tallinn photo filename fix
+  - *Details*: Updated step 16 to use the event photos Simone placed in the Tallinn folder.
+  - *Tech Notes*: The image paths and preview labels now match `main.JPG` and `1.JPG` through `6.JPG` exactly. Verified in Chrome that the opening image and all six Postcard trail photos decode through normal presentation navigation.
